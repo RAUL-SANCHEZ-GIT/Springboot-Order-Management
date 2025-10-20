@@ -1,0 +1,10 @@
+# This is the main configuration file.
+# We will set the default active profile to 'dev' here.
+spring:
+  application:
+    name: order-api
+  profiles:
+    active: dev # When you run the app without specifying a profile, 'dev' will be used.
+
+server:
+  port: 8080

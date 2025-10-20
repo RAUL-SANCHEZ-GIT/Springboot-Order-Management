@@ -1,0 +1,24 @@
+# Configuration for the DEVELOPMENT environment using MySQL
+spring:
+  # MySQL Database Configuration for local development
+  datasource:
+    url: jdbc:mysql://localhost:3306/order_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: order_user  # The user we created in Workbench
+    password: password123 # The password for that user
+    driverClassName: com.mysql.cj.jdbc.Driver
+  jpa:
+    # Use the MySQL dialect for proper SQL generation
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      # This is the magic part! It will automatically create the 'orders' table for you.
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true # Nicely formats the SQL in your console log
+    show-sql: true # Shows the actual SQL queries in the console
+
+# Disable the H2 console since we are not using it
+spring.h2.console.enabled: false
+
+server:
+  port: 8081

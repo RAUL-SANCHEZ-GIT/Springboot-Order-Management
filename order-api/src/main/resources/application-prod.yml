@@ -1,0 +1,17 @@
+# Configuration for the PRODUCTION environment
+spring:
+  datasource:
+    # These values are NOT hardcoded. They will be read from environment variables.
+    url: ${DB_URL} # e.g., jdbc:postgresql://your-prod-db-host:5432/orders
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driverClassName: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate # In production, we validate that the schema matches, we don't change it.
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 80 # Production servers often run on standard ports

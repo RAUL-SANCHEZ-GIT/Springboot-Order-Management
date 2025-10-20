@@ -1,0 +1,16 @@
+# Configuration for the TESTING environment
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb # Use a separate in-memory database for tests
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop # Creates the schema at the start and drops it at the end of tests
+  h2:
+    console:
+      enabled: false # No need for the console during tests
+
+server:
+  port: 8082
