@@ -9,9 +9,9 @@
   <img alt="Java" src="https://img.shields.io/badge/Java-17-blue?logo=openjdk&logoColor=white">
   <img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-3.x.x-green?logo=spring&logoColor=white">
   <img alt="Maven" src="https://img.shields.io/badge/Build-Maven-red?logo=apache-maven&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-Passing-brightgreen?logo=junit5&logoColor=white">
   <img alt="Status" src="https://img.shields.io/badge/Status-Active-brightgreen">
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
-  <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-blue.svg">
 </p>
 
 ---
@@ -37,24 +37,26 @@ This API was engineered as the definitive solution. Built on the modern and robu
 ## ✨ Core Features
 
 - ✅ **Full CRUD Functionality**: Complete and intuitive API for creating, reading, updating, and deleting orders.
-- ✅ **Multi-Environment Profiles**: Pre-configured for `dev`, `test`, and `prod` environments using Spring Profiles for seamless deployment.
+- ✅ **Multi-Environment Profiles**: Pre-configured for `dev`, `test`, and `prod` environments using Spring Profiles.
 - ✅ **Secure Configuration**: Uses environment variables for production secrets, ensuring no sensitive data is ever committed to source control.
+- ✅ **Interactive API Documentation**: Integrated Swagger UI (OpenAPI) for live, interactive API exploration and testing.
+- ✅ **Robust Test Suite**: Full Unit (Mockito) and Integration (MockMvc) test coverage to ensure reliability and code quality.
 - ✅ **Layered Architecture**: A clean separation of concerns (`Controller` -> `Service` -> `Repository`) for high maintainability.
-- ✅ **Comprehensive Documentation**: Every endpoint is documented with JavaDoc and included in a ready-to-use Postman collection.
 
 ---
 
 ## 🛠️ Technology Stack & Tooling
 
-| Category                 | Technology / Tool                                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Backend Framework** | [**Spring Boot 3**](https://spring.io/projects/spring-boot) - For building powerful, stand-alone web applications.                               |
-| **Language** | [**Java 17**](https://www.oracle.com/java/technologies/javase/17-relnote-issues.html) - Leveraging modern language features for clean, efficient code. |
-| **Configuration** | [**YAML**](https://yaml.org/) - For clean, structured, and profile-aware application configuration.                                                  |
-| **Data Access** | [**Spring Data JPA**](https://spring.io/projects/spring-data-jpa) & **Hibernate** - For elegant and powerful database interactions.                 |
-| **Database** | [**H2 In-Memory Database**](https://www.h2database.com/html/main.html) - For seamless development and testing.                                   |
-| **Build & Dependencies** | [**Apache Maven**](https://maven.apache.org/) - For reliable project building and dependency management.                                         |
-| **API Testing** | [**Postman**](https://www.postman.com/) - For manual testing and API exploration.                                                                |
+| Category | Technology / Tool | Description |
+| :--- | :--- | :--- |
+| **Backend Framework** | [**Spring Boot 3**](https://spring.io/projects/spring-boot) | For building powerful, stand-alone web applications. |
+| **Language** | [**Java 17**](https://www.oracle.com/java/technologies/javase/17-relnote-issues.html) | Leveraging modern language features for clean, efficient code. |
+| **Configuration** | [**YAML**](https://yaml.org/) | For clean, structured, and profile-aware application configuration. |
+| **Data Access** | [**Spring Data JPA**](https://spring.io/projects/spring-data-jpa) & **Hibernate** | For elegant and powerful database interactions. |
+| **Database** | [**MySQL**](https://www.mysql.com/) / [**H2**](https://www.h2database.com/html/main.html) | Configured for both production (MySQL) and dev/test (H2) environments. |
+| **Testing & Docs** | [**Swagger (OpenAPI)**](https://swagger.io/) | For live, interactive API documentation (via `springdoc-openapi`). |
+| | [**JUnit 5**](https://junit.org/junit5/) & [**Mockito**](https://site.mockito.org/) | For comprehensive unit and integration testing. |
+| | [**Postman**](https://www.postman.com/) | For manual API validation and testing. |
 
 ---
 
@@ -65,23 +67,27 @@ Follow these instructions to get the project up and running on your local machin
 ### **Prerequisites**
 - **Java Development Kit (JDK) 17+**
 - **Apache Maven**
+- **MySQL Server** (running locally or accessible)
 
 ### **Installation & Execution**
 
 1.  **Clone the repository:**
     ```bash
     git clone [https://github.com/RAUL-SANCHEZ-GIT/Springboot-Order-Management.git](https://github.com/RAUL-SANCHEZ-GIT/Springboot-Order-Management.git)
-    cd springboot-order-management
+    cd Springboot-Order-Management
     ```
 
-2.  **Build the project with Maven:**
+2.  **Set up your `dev` database:**
+    -   In MySQL Workbench, create a schema (e.g., `order_db`) and a user, as detailed in the `application-dev.yml` file.
+
+3.  **Build the project with Maven:**
     The Maven wrapper (`mvnw`) handles downloading the correct dependencies and building the project.
     ```bash
     ./mvnw clean package
     ```
 
-3.  **Run the application:**
-    By default, the application runs using the `dev` profile. See the **Environment Configuration** section below for how to activate other profiles.
+4.  **Run the application:**
+    By default, the application runs using the `dev` profile.
     ```bash
     java -jar target/order-api-0.0.1-SNAPSHOT.jar
     ```
@@ -114,7 +120,7 @@ To run the application with the `prod` profile, you **must** set the following e
 
 | Variable        | Description                                       | Example Value                                              |
 | :-------------- | :------------------------------------------------ | :--------------------------------------------------------- |
-| `DB_URL`        | The full JDBC URL for your production database.   | `jdbc:postgresql://your-db-host:5432/your_db_name`         |
+| `DB_URL`        | The full JDBC URL for your production database.   | `jdbc:mysql://your-db-host:3306/prod_db`         |
 | `DB_USERNAME`   | The username for the production database.         | `prod_user`                                                |
 | `DB_PASSWORD`   | The password for the production database user.    | `s3crEt_p@s5w0rd`                                          |
 
@@ -122,38 +128,50 @@ To run the application with the `prod` profile, you **must** set the following e
 
 -   **On Linux/macOS:**
     ```bash
-    export DB_URL="jdbc:postgresql://localhost:5432/orders"
+    export DB_URL="jdbc:mysql://localhost:3306/orders"
     export DB_USERNAME="admin"
     export DB_PASSWORD="password123"
     ```
 -   **On Windows (PowerShell):**
     ```powershell
-    $env:DB_URL="jdbc:postgresql://localhost:5432/orders"
+    $env:DB_URL="jdbc:mysql://localhost:3306/orders"
     $env:DB_USERNAME="admin"
     $env:DB_PASSWORD="password123"
     ```
 
 ---
 
-## 🔬 API Usage & Testing
+## 🔬 API Documentation & Testing
 
-The fastest way to interact with the API is through the provided Postman collection.
+This project is configured with a full suite of documentation and testing tools.
+
+### 1. Interactive API (Swagger UI)
+
+Once the application is running, you can access the live, interactive Swagger documentation in your browser. This UI allows you to view all endpoints, see their request/response models, and execute test calls directly.
+
+**URL**: `http://localhost:8081/swagger-ui.html`
+
+### 2. Automated Testing (JUnit & Mockito)
+
+This project includes a comprehensive suite of unit and integration tests. You can run all tests using the Maven wrapper. This command will execute all files ending in `Test.java` located in the `src/test/java` directory.
+
+### 3. Manual Testing (Postman)
+A Postman collection is included for manual end-to-end testing.
 
 1.  **Start the application** (see steps above).
 2.  **Import the Collection**: Open Postman and import the `Order-API.postman_collection.json` file.
-3.  **Send Requests**: Start making calls to create, read, update, and delete orders!
+3.  **Send Requests**: Start making calls to create, read, update, and delete orders! (Remember to use the `dev` port, e.g., `8081`).
 
-### **Accessing the H2 Database Console (Dev Profile Only)**
-
-For a direct look at the data, the H2 console is enabled during development.
-- **URL**: `http://localhost:8081/h2-console`
-- **JDBC URL**: `jdbc:h2:mem:orderdb`
-- **Username**: `sa`
-- **Password**: `password`
+### **Accessing the H2 Database Console (Test Profile Only)**
+The H2 console is only enabled for the `test` profile. For the `dev` profile, you should use MySQL Workbench to view your data.
 <details>
 <summary><strong>Click to view Project Structure</strong></summary>
 
 - `.mvn/`
+- `docs/`
+    - `images/`
+        - `postman-201-created-response.png`
+        - `Mysql-workbench-order-created.png`
 - `src/`
     - `main/`
         - `java/com/meli/ordermanagement/`
@@ -172,6 +190,11 @@ For a direct look at the data, the H2 console is enabled during development.
             - `application-prod.yml`
             - `application-test.yml`
     - `test/`
+        - `java/com/meli/ordermanagement/`
+            - `controller/`
+                - `OrderControllerIntegrationTest.java`
+            - `service/`
+                - `OrderServiceTest.java`
 - `.gitignore`
 - `mvnw` & `mvnw.cmd`
 - `pom.xml`
@@ -184,38 +207,31 @@ For a direct look at the data, the H2 console is enabled during development.
 ---
 
 ## 🧠 Architectural Decisions
-
 A few key decisions were made to ensure the project's success:
 
 1.  **Layered ("N-Tier") Architecture**: Chosen for its excellent separation of concerns, making the application easier to debug, maintain, and scale.
-2.  **H2 for Development Profile**: Selected to allow any developer to run and test the application instantly without any external database setup, speeding up the development lifecycle.
-3.  **Secure Production Configuration**: The use of environment variables (`${...}`) in the `prod` profile prevents sensitive credentials from ever being committed to the codebase, a fundamental security practice.
-4.  **Java 17 LTS**: Adopted to benefit from long-term support, performance improvements, and modern language features.
+2.  **Secure Production Configuration**: The use of environment variables (`${...}`) in the `prod` profile prevents sensitive credentials from ever being committed to the codebase, a fundamental security practice.
+3.  **Testing Strategy**: Adopted a two-tiered testing approach. Unit tests (Mockito) ensure service logic is correct in isolation, while integration tests (MockMvc) validate the full API request-to-database flow, providing high confidence in the application's reliability.
+4.  **H2 for Dev/Test Profiles**: Selected to allow any developer to run and test the application instantly without any external database setup, speeding up the development lifecycle.
+5.  **Java 17 LTS**: Adopted to benefit from long-term support, performance improvements, and modern language features.
 
----
 ---
 
 ## 📸 Project Showcase & Testing Evidence
-
 Here is visual evidence of the API working correctly, from the initial request in Postman to the final persisted data in the MySQL database.
 
 ### 1. Successful `POST` Request in Postman
-
 A new order is sent to the `/api/orders` endpoint, resulting in a `201 Created` status and the newly created order object being returned.
 
-![Postman Success Response](docs/images/postman-201-created-response.png)
-
 ### 2. Data Persisted in MySQL Database
-
 The data from the API call is now permanently stored as a new row in the `orders` table, as verified in MySQL Workbench.
 
-![MySQL Workbench Data](docs/images/Mysql-workbench-order-created.png)
-## 🤝 Contributing
+---
 
+## 🤝 Contributing
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/RAUL-SANCHEZ-GIT/Springboot-Order-Management/issues).
 
 ## 📄 License
-
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 <p align="center">
