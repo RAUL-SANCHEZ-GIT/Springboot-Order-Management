@@ -209,7 +209,7 @@ A new order is sent to the `/api/orders` endpoint, resulting in a `201 Created` 
 
 The data from the API call is now permanently stored as a new row in the `orders` table, as verified in MySQL Workbench.
 
-![MySQL Workbench Data](docs/images/mysql-workbench-order-created.png)
+![MySQL Workbench Data](docs/images/Mysql-workbench-order-created.png)
 ## 🤝 Contributing
 
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/RAUL-SANCHEZ-GIT/Springboot-Order-Management/issues).
